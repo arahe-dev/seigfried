@@ -1,0 +1,189 @@
+{
+  // ============================================================================
+  // OpenCode Configuration — Project Agent Framework
+  // ============================================================================
+  //
+  // Shell: PowerShell on Windows
+  // Edit model names below to match your OpenCode Go subscription models.
+  // For local model routing: replace model strings with local endpoints later.
+
+  "shell": "powershell",
+  "permissions": {
+    "default": "deny",
+    "allowed": [
+      "git status",
+      "git diff",
+      "git log",
+      "git diff --stat",
+      "npm run lint",
+      "npm run build",
+      "npm test",
+      "cargo fmt --check",
+      "cargo check",
+      "cargo test",
+      "python -m pytest",
+      "Get-ChildItem",
+      "Get-Content",
+      "Test-Path",
+      "Select-String",
+      "rg",
+      "dir",
+      "ls"
+    ],
+    "ask": [
+      "git push",
+      "git commit",
+      "git add",
+      "npm install",
+      "npm install -D",
+      "cargo add",
+      "pip install",
+      "Remove-Item",
+      "rm",
+      "del"
+    ],
+    "deny": [
+      "git reset --hard",
+      "git clean -fd",
+      "git push --force",
+      "Remove-Item -Recurse -Force",
+      "rm -rf",
+      "network tunnel",
+      "public expose",
+      "tailscale funnel"
+    ]
+  },
+
+  // ============================================================================
+  // Agent Definitions
+  // ============================================================================
+  // Model assignments:
+  //   - "opencode-go" uses your default OpenCode Go model
+  //   - Set specific model IDs if you have multiple models available
+  //   - Leave as "default" to use the harness default model
+
+  "agents": {
+    "director": {
+      "prompt": ".opencode/agents/director.md",
+      "permissions": "read_only",
+      "model": "default",
+      "description": "Primary orchestrator. No code edits."
+    },
+    "scout": {
+      "prompt": ".opencode/agents/scout.md",
+      "permissions": "read_only",
+      "model": "default",
+      "description": "Read-only codebase explorer."
+    },
+    "planner": {
+      "prompt": ".opencode/agents/planner.md",
+      "permissions": "read_only",
+      "model": "default",
+      "description": "Creates bounded patch plans."
+    },
+    "patcher": {
+      "prompt": ".opencode/agents/patcher.md",
+      "permissions": "edits_allowed",
+      "model": "default",
+      "description": "Implements changes. Fewest files possible."
+    },
+    "reviewer": {
+      "prompt": ".opencode/agents/reviewer.md",
+      "permissions": "read_only",
+      "model": "default",
+      "description": "Read-only diff reviewer."
+    },
+    "test-runner": {
+      "prompt": ".opencode/agents/test-runner.md",
+      "permissions": "read_only_with_safe_commands",
+      "model": "default",
+      "description": "Runs verification commands."
+    },
+    "docs-writer": {
+      "prompt": ".opencode/agents/docs-writer.md",
+      "permissions": "edits_allowed",
+      "model": "default",
+      "description": "Updates wiki/docs only."
+    },
+    "security-auditor": {
+      "prompt": ".opencode/agents/security-auditor.md",
+      "permissions": "read_only",
+      "model": "default",
+      "description": "Security review of auth, secrets, network exposure."
+    },
+    "benchmark-analyst": {
+      "prompt": ".opencode/agents/benchmark-analyst.md",
+      "permissions": "read_only",
+      "model": "default",
+      "description": "Summarizes benchmark artifacts. No invented claims."
+    },
+    "release-manager": {
+      "prompt": ".opencode/agents/release-manager.md",
+      "permissions": "read_only_with_safe_commands",
+      "model": "default",
+      "description": "Runs production-readiness checklist."
+    },
+    "repo-adapter": {
+      "prompt": ".opencode/agents/repo-adapter.md",
+      "permissions": "read_only",
+      "model": "default",
+      "description": "Detects repo type and applies project rules."
+    }
+  },
+
+  // ============================================================================
+  // Commands
+  // ============================================================================
+
+  "commands": {
+    "goal": ".opencode/commands/goal.md",
+    "scout": ".opencode/commands/scout.md",
+    "plan": ".opencode/commands/plan.md",
+    "patch": ".opencode/commands/patch.md",
+    "review": ".opencode/commands/review.md",
+    "verify": ".opencode/commands/verify.md",
+    "status": ".opencode/commands/status.md",
+    "ship-check": ".opencode/commands/ship-check.md",
+    "deepseek-verify": ".opencode/commands/deepseek-verify.md"
+  },
+
+  // ============================================================================
+  // Skills
+  // ============================================================================
+
+  "skills": {
+    "evidence-ledger": ".opencode/skills/evidence-ledger.md",
+    "bounded-patch": ".opencode/skills/bounded-patch.md",
+    "fact-verified-audit": ".opencode/skills/fact-verified-audit.md",
+    "windows-powershell": ".opencode/skills/windows-powershell.md",
+    "review-gate": ".opencode/skills/review-gate.md",
+    "signal-notifications": ".opencode/skills/signal-notifications.md",
+    "repo-detection": ".opencode/skills/repo-detection.md",
+    "production-readiness": ".opencode/skills/production-readiness.md"
+  },
+
+  // ============================================================================
+  // Future: Local Model Routing (not active yet)
+  // ============================================================================
+  // When ready, override model strings per agent:
+  //
+  // "agents": {
+  //   "director": { "model": "gpt-5" },
+  //   "scout": { "model": "local-qwen-72b" },
+  //   "docs-writer": { "model": "local-qwen-7b" }
+  // }
+  //
+  // For DeepSeek V4 Flash: use scripts/agent/deepseek-verify.ps1
+  // (separate from OpenCode model routing)
+
+  // ============================================================================
+  // Run Artifacts
+  // ============================================================================
+
+  "run_artifacts": {
+    "directory": ".agent/runs",
+    "reports": ".agent/reports",
+    "state_file": ".agent/state.json",
+    "config_file": ".agent/config.json"
+  }
+}

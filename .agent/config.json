@@ -1,0 +1,31 @@
+{
+  "repo_name": "seigfried",
+  "repo_type": "unknown/general",
+  "repo_type_confidence": "high",
+  "detected_at": "2026-05-05T01:28:55",
+  "features": {
+    "has_package_json": false,
+    "has_cargo_toml": false,
+    "has_pyproject_toml": false,
+    "has_ps1_scripts": false,
+    "has_typescript": false,
+    "has_rust": false,
+    "has_python": false,
+    "has_node": false,
+    "is_git_repo": false
+  },
+  "safe_commands": [],
+  "dangerous_commands": [],
+  "recommended_verification": [
+    "Get-ChildItem -Recurse",
+    "check-json.ps1",
+    "check-powershell.ps1"
+  ],
+  "project_specific_rules": {
+    "paper_recall": false,
+    "piqwen_experimental": false,
+    "ivy": false,
+    "signal_protocol": false
+  },
+  "notes": "Clean scaffold workspace. No project code present."
+}

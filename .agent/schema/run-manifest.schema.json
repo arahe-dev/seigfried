@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run-manifest.schema.json",
+  "title": "Run Manifest",
+  "type": "object",
+  "properties": {
+    "run_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "repo": { "type": "string" },
+    "objective": { "type": "string" },
+    "trigger": { "type": "string", "enum": ["manual", "goal", "review", "scheduled", "deepseek", "signal"] },
+    "actor": { "type": "string" },
+    "command": { "type": "string" },
+    "run_dir": { "type": "string" },
+    "safety_mode": { "type": "string", "enum": ["strict", "normal", "permissive"] }
+  }
+}

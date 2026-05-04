@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Agent OS Wiki</title>
+<style>
+:root {
+  --bg-page: #f5f4ed;
+  --bg-paper: #fffef8;
+  --bg-ivory: #fdfcf5;
+  --ink-blue: #1B365D;
+  --ink-blue-soft: #e8edf5;
+  --warm-black: #2a2925;
+  --warm-gray-900: #3d3b36;
+  --warm-gray-700: #5c5a54;
+  --warm-gray-500: #7e7c75;
+  --warm-gray-300: #a8a59d;
+  --warm-gray-200: #d6d3cb;
+  --warm-gray-100: #eae7df;
+  --border-warm: #e3e0d7;
+  --border-strong: #d0cdc4;
+  --muted-amber: #c9a96e;
+  --muted-rose: #c48a7a;
+  --muted-sage: #8ba88a;
+  --muted-slate: #8e9aab;
+  --whisper-shadow: 0 16px 60px rgba(20,20,19,0.06);
+  --font-serif: Charter, Georgia, Palatino, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, Monaco, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--warm-black);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--warm-black);
+  margin: 0 0 0.6em;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: 2.2rem; line-height: 1.2; }
+h2 { font-size: 1.55rem; margin-top: 2.2rem; padding-bottom: 0.3em; border-bottom: 1px solid var(--border-warm); }
+h3 { font-size: 1.2rem; margin-top: 1.8rem; }
+h4 { font-size: 1.05rem; margin-top: 1.4rem; }
+p { margin: 0 0 1em; }
+a { color: var(--ink-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+strong { font-weight: 500; color: var(--warm-black); }
+ul, ol { margin: 0 0 1em; padding-left: 1.4em; }
+li { margin: 0.25em 0; }
+pre, code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: #f3f1ea;
+  border-radius: 6px;
+}
+code { padding: 0.15em 0.35em; }
+pre {
+  padding: 1em;
+  overflow-x: auto;
+  background: #f3f1ea;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  margin: 0 0 1em;
+}
+pre code { background: transparent; padding: 0; }
+
+/* Layout */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.page { display: flex; gap: 32px; }
+.main { flex: 1; min-width: 0; padding-bottom: 80px; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 24px;
+  align-self: flex-start;
+  height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* Masthead */
+.masthead {
+  background: var(--bg-paper);
+  border-bottom: 1px solid var(--border-warm);
+  padding: 48px 0 36px;
+  margin-bottom: 32px;
+}
+.masthead .title {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 500;
+  color: var(--warm-black);
+  margin-bottom: 0.2em;
+}
+.masthead .subtitle {
+  color: var(--warm-gray-700);
+  font-size: 1.05rem;
+  margin-bottom: 1.2em;
+  max-width: 640px;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 1.2em;
+}
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-warm);
+  color: var(--warm-gray-700);
+}
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--ink-blue);
+  color: #fff;
+}
+.cta-secondary {
+  background: var(--bg-ivory);
+  color: var(--ink-blue);
+  border: 1px solid var(--border-strong);
+}
+
+/* Glance grid */
+.glance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 24px 0 36px;
+}
+.card {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--whisper-shadow);
+}
+.card-featured { border-left: 3px solid var(--ink-blue); }
+.card h4 { margin-top: 0; font-size: 0.95rem; color: var(--warm-gray-500); margin-bottom: 0.4em; }
+.card .metric { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 500; color: var(--warm-black); }
+.card .meta { font-size: 13px; color: var(--warm-gray-500); margin-top: 0.3em; }
+
+/* Sidebar */
+.sidebar-header {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: var(--warm-gray-700);
+}
+.search-box {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--warm-black);
+  margin-bottom: 12px;
+}
+.search-box:focus { outline: 2px solid var(--ink-blue-soft); border-color: var(--ink-blue); }
+.toc { list-style: none; padding: 0; margin: 0; }
+.toc li { margin: 2px 0; }
+.toc a {
+  display: block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--warm-gray-700);
+}
+.toc a:hover { background: var(--bg-ivory); color: var(--ink-blue); text-decoration: none; }
+.toc a.active { background: var(--ink-blue-soft); color: var(--ink-blue); font-weight: 500; }
+.toc .toc-h2 { padding-left: 10px; }
+.toc .toc-h3 { padding-left: 22px; font-size: 12px; color: var(--warm-gray-500); }
+
+/* Sections */
+.section { margin-top: 32px; }
+
+/* Command cards */
+.command-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.command-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--whisper-shadow);
+  position: relative;
+}
+.command-card pre {
+  background: #f3f1ea;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+.copy-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-ivory);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--warm-gray-700);
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--warm-gray-100); }
+
+/* Tables */
+.kami-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--whisper-shadow);
+  font-size: 14px;
+}
+.kami-table thead { background: #f3f1ea; }
+.kami-table th, .kami-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-warm);
+  vertical-align: top;
+}
+.kami-table th {
+  font-weight: 500;
+  color: var(--warm-gray-700);
+  font-size: 13px;
+}
+.kami-table tr:last-child td { border-bottom: none; }
+
+/* Agent matrix */
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.agent-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--whisper-shadow);
+}
+.agent-card.featured { border-left: 3px solid var(--ink-blue); }
+.agent-card h4 { margin-top: 0; font-size: 1.1rem; }
+.agent-card .tag {
+  display: inline-block;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.tag-readonly { background: #ebe8df; color: var(--warm-gray-700); }
+.tag-edits { background: var(--ink-blue-soft); color: var(--ink-blue); }
+.tag-wiki { background: #e6eadd; color: #4a5a3a; }
+
+/* Flow diagram */
+.flow-wrap { overflow-x: auto; margin: 16px 0; }
+.flow-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.flow-user { background: #f3f1ea; border: 1px solid var(--border-strong); color: var(--warm-gray-700); }
+.flow-agent { background: var(--ink-blue-soft); border: 1px solid #d6dce8; color: var(--ink-blue); }
+.flow-action { background: var(--bg-paper); border: 1px solid var(--border-warm); color: var(--warm-gray-500); }
+.flow-optional { background: #f5f4ed; border: 1px dashed var(--border-strong); color: var(--warm-gray-500); }
+.flow-arrow { color: var(--warm-gray-300); font-size: 18px; }
+.flow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+
+/* Callouts */
+.callout {
+  background: var(--bg-paper);
+  border-left: 3px solid var(--ink-blue);
+  padding: 16px 20px;
+  border-radius: 0 14px 14px 0;
+  margin: 16px 0;
+  box-shadow: var(--whisper-shadow);
+}
+.callout strong { color: var(--ink-blue); }
+
+/* Details / summary */
+details {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
+  margin: 10px 0;
+  padding: 14px 18px;
+  box-shadow: var(--whisper-shadow);
+}
+summary {
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--warm-black);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: "+";
+  display: inline-block;
+  width: 20px;
+  text-align: center;
+  margin-right: 6px;
+  color: var(--ink-blue);
+}
+details[open] summary::before { content: "-"; }
+details[open] { padding-bottom: 18px; }
+
+/* Print */
+@media print {
+  .sidebar, .copy-btn, .search-box, .cta-row { display: none !important; }
+  .main { max-width: 100% !important; margin: 0 !important; }
+  .card, .command-card, .agent-card, .kami-table, pre, details, .callout { break-inside: avoid; }
+  body { background: #fff; }
+  .masthead { padding: 24px 0; margin-bottom: 16px; }
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .page { flex-direction: column; }
+  .sidebar {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--border-warm);
+    padding-bottom: 16px;
+  }
+  .glance-grid { grid-template-columns: 1fr 1fr; }
+  .agent-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .glance-grid { grid-template-columns: 1fr; }
+  .command-grid { grid-template-columns: 1fr; }
+  .masthead .title { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Masthead -->
+<header class="masthead">
+  <div class="container">
+    <div class="title">Project Agent OS Wiki</div>
+    <div class="subtitle">A lightweight multi-agent development framework that turns vague goals into a controlled development loop. It uses your existing coding harness (OpenCode/Codex) and adds structure, safety, and audit trails.</div>
+    <div class="meta-row">
+      <span class="meta-pill">Repo: unknown/general</span>
+      <span class="meta-pill">Review gate: enforced</span>
+      <span class="meta-pill">Signal: optional</span>
+      <span class="meta-pill">DeepSeek: optional</span>
+      <span class="meta-pill">Updated: 2026-05-05</span>
+    </div>
+    <div class="cta-row">
+      <a class="cta" href="#quick-start">Quick Start</a>
+      <a class="cta cta-secondary" href="#agent-matrix">Agents</a>
+      <a class="cta cta-secondary" href="#workflows">Workflows</a>
+      <a class="cta cta-secondary" href="#production-readiness">Ship Check</a>
+    </div>
+  </div>
+</header>
+
+<div class="container page">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">Contents</div>
+    <input class="search-box" id="tocSearch" placeholder="Filter sections..." type="text"/>
+    <ul class="toc" id="toc">
+      <li><a class="toc-h2" href="#quick-start">Quick Start</a></li>
+      <li><a class="toc-h2" href="#agent-matrix">Agent Matrix</a></li>
+      <li><a class="toc-h2" href="#workflows">Workflows</a></li>
+      <li><a class="toc-h2" href="#review-gate">Review Gate</a></li>
+      <li><a class="toc-h2" href="#repo-adapter">Repo Adapter</a></li>
+      <li><a class="toc-h2" href="#verification">Verification</a></li>
+      <li><a class="toc-h2" href="#signal-notifications">Signal Notifications</a></li>
+      <li><a class="toc-h2" href="#deepseek-verification">DeepSeek Verification</a></li>
+      <li><a class="toc-h2" href="#production-readiness">Production Readiness</a></li>
+      <li><a class="toc-h2" href="#troubleshooting">Troubleshooting</a></li>
+      <li><a class="toc-h2" href="#faq">FAQ</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main -->
+  <main class="main" id="main">
+
+    <!-- Glance Grid -->
+    <div class="glance-grid" id="glance">
+      <div class="card card-featured">
+        <h4>Agents</h4>
+        <div class="metric">11</div>
+        <div class="meta">Specialized roles from director to repo adapter</div>
+      </div>
+      <div class="card card-featured">
+        <h4>Workflows</h4>
+        <div class="metric">7</div>
+        <div class="meta">From persistent goals to human intervention</div>
+      </div>
+      <div class="card card-featured">
+        <h4>Review Gate</h4>
+        <div class="metric">Enforced</div>
+        <div class="meta">Patcher cannot mark complete without reviewer</div>
+      </div>
+      <div class="card">
+        <h4>Signal</h4>
+        <div class="metric">Optional</div>
+        <div class="meta">Best-effort milestone pings to local daemon</div>
+      </div>
+      <div class="card">
+        <h4>DeepSeek</h4>
+        <div class="metric">Optional</div>
+        <div class="meta">External scaffold verification via V4 Flash</div>
+      </div>
+      <div class="card card-featured">
+        <h4>Production Check</h4>
+        <div class="metric">Ready</div>
+        <div class="meta">Run ship-check before releasing changes</div>
+      </div>
+    </div>
+
+    <!-- What This Is / What This Is NOT -->
+    <div class="section">
+      <h2>What This Is</h2>
+      <p>A lightweight multi-agent development framework that turns vague goals into a controlled development loop. It uses your existing coding harness (OpenCode/Codex) and adds structure, safety, and audit trails.</p>
+
+      <h2>What This Is NOT</h2>
+      <ul>
+        <li>A custom chat UI</li>
+        <li>A custom LLM inference engine</li>
+        <li>A platform with many dependencies</li>
+        <li>A hosted service</li>
+        <li>A CI/CD system</li>
+      </ul>
+    </div>
+
+    <!-- Quick Start -->
+    <section class="section" id="quick-start">
+      <h2>Quick Start</h2>
+      <p>Start a goal, explore the codebase, plan, patch, verify, and review.</p>
+      <div class="command-grid">
+        <div class="command-card">
+          <strong>Start a goal</strong>
+          <pre><code>&gt; run goal "Your goal here"</code></pre>
+          <button class="copy-btn" data-copy="&gt; run goal &quot;Your goal here&quot;">Copy</button>
+        </div>
+        <div class="command-card">
+          <strong>Explore the codebase</strong>
+          <pre><code>&gt; scout "Find relevant code"</code></pre>
+          <button class="copy-btn" data-copy="&gt; scout &quot;Find relevant code&quot;">Copy</button>
+        </div>
+        <div class="command-card">
+          <strong>Verify the change</strong>
+          <pre><code>&gt; verify</code></pre>
+          <button class="copy-btn" data-copy="&gt; verify">Copy</button>
+        </div>
+      </div>
+
+      <h3>Full Command Sequence</h3>
+      <ol>
+        <li><strong>Start a goal</strong> — <code>&gt; run goal "Your goal here"</code></li>
+        <li><strong>Explore the codebase</strong> — <code>&gt; scout "Find relevant code"</code></li>
+        <li><strong>Plan the change</strong> — <code>&gt; plan</code></li>
+        <li><strong>Implement the change</strong> — <code>&gt; patch</code></li>
+        <li><strong>Verify the change</strong> — <code>&gt; verify</code></li>
+        <li><strong>Review and complete</strong> — <code>&gt; review</code></li>
+      </ol>
+
+      <h3>Recommended First Run</h3>
+      <pre><code>&gt; scout "List all files and detect repo type"
+&gt; verify
+&gt; status</code></pre>
+      <p>This will explore the workspace, run verification, and show you the current state.</p>
+
+      <h3>Where Things Are</h3>
+      <table class="kami-table">
+        <thead><tr><th>What</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td>Agent prompts</td><td><code>.opencode/agents/</code></td></tr>
+          <tr><td>Command definitions</td><td><code>.opencode/commands/</code></td></tr>
+          <tr><td>Skills/workflows</td><td><code>.opencode/skills/</code></td></tr>
+          <tr><td>Run artifacts</td><td><code>.agent/runs/&lt;run-id&gt;/</code></td></tr>
+          <tr><td>Reports</td><td><code>.agent/reports/</code></td></tr>
+          <tr><td>Scripts</td><td><code>scripts/agent/</code></td></tr>
+          <tr><td>Wiki (you're here)</td><td><code>wiki/</code></td></tr>
+          <tr><td>Framework config</td><td><code>opencode.jsonc</code></td></tr>
+          <tr><td>Portable agent instructions</td><td><code>AGENTS.md</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Agent Matrix -->
+    <section class="section" id="agent-matrix">
+      <h2>Agent Matrix</h2>
+      <p>Agents are specialized AI assistants that each play a specific role in the development workflow. They coordinate through the framework rather than interacting directly.</p>
+
+      <h3>All Agents</h3>
+      <div class="agent-grid" id="agentGrid">
+        <div class="agent-card featured">
+          <h4>Director</h4>
+          <span class="tag tag-readonly">Read-only</span>
+          <p><strong>Role:</strong> Primary orchestrator</p>
+          <p><strong>Use when:</strong> Starting a new goal, coordinating subagents, resolving blocked states</p>
+          <p><strong>Output:</strong> <code>AGENT_RUN_SUMMARY</code> with objective, workflow, next action, stop conditions</p>
+        </div>
+        <div class="agent-card">
+          <h4>Scout</h4>
+          <span class="tag tag-readonly">Read-only</span>
+          <p><strong>Role:</strong> Read-only codebase explorer</p>
+          <p><strong>Use when:</strong> Need to find relevant code, understand codebase structure</p>
+          <p><strong>Output:</strong> <code>AGENT_RUN_SUMMARY</code> with evidence ledger, risks, recommendations</p>
+        </div>
+        <div class="agent-card">
+          <h4>Planner</h4>
+          <span class="tag tag-readonly">Read-only</span>
+          <p><strong>Role:</strong> Patch plan creator</p>
+          <p><strong>Use when:</strong> Scout has provided evidence, need a bounded implementation plan</p>
+          <p><strong>Output:</strong> <code>PATCH PLAN</code> with files, changes, acceptance criteria, rollback notes</p>
+        </div>
+        <div class="agent-card featured">
+          <h4>Patcher</h4>
+          <span class="tag tag-edits">Can edit</span>
+          <p><strong>Role:</strong> Code implementer</p>
+          <p><strong>Use when:</strong> Plan is ready, need to implement changes</p>
+          <p><strong>Output:</strong> <code>PATCH SUMMARY</code> with files changed, diff stat, review flag</p>
+          <p><strong>Important:</strong> Cannot mark task complete. Sets <code>needs_review = true</code>.</p>
+        </div>
+        <div class="agent-card featured">
+          <h4>Reviewer</h4>
+          <span class="tag tag-readonly">Read-only</span>
+          <p><strong>Role:</strong> Diff reviewer</p>
+          <p><strong>Use when:</strong> Patcher has completed changes</p>
+          <p><strong>Output:</strong> <code>REVIEW_VERDICT: pass | pass_with_notes | blocked</code></p>
+        </div>
+        <div class="agent-card">
+          <h4>Test Runner</h4>
+          <span class="tag tag-readonly">Read-only</span>
+          <p><strong>Role:</strong> Verification executor</p>
+          <p><strong>Use when:</strong> Need to verify changes pass all checks</p>
+          <p><strong>Output:</strong> <code>VERIFICATION REPORT</code> with pass/fail/skip counts</p>
+        </div>
+        <div class="agent-card">
+          <h4>Docs Writer</h4>
+          <span class="tag tag-wiki">Wiki/docs only</span>
+          <p><strong>Role:</strong> Documentation updater</p>
+          <p><strong>Use when:</strong> Need to update docs after changes</p>
+          <p><strong>Output:</strong> Updated wiki pages or reports</p>
+        </div>
+        <div class="agent-card featured">
+          <h4>Security Auditor</h4>
+          <span class="tag tag-readonly">Read-only</span>
+          <p><strong>Role:</strong> Security reviewer</p>
+          <p><strong>Use when:</strong> Auth, secrets, or network exposure is involved</p>
+          <p><strong>Output:</strong> <code>SECURITY AUDIT REPORT</code> with findings and verdict</p>
+          <p><strong>Important:</strong> Never prints secret values. Reports count and file paths only.</p>
+        </div>
+        <div class="agent-card">
+          <h4>Benchmark Analyst</h4>
+          <span class="tag tag-readonly">Read-only</span>
+          <p><strong>Role:</strong> Benchmark/log summarizer</p>
+          <p><strong>Use when:</strong> Have benchmark results to analyze (Ivy/PiQwen projects)</p>
+          <p><strong>Output:</strong> <code>BENCHMARK ANALYSIS</code> with exact artifact paths cited</p>
+          <p><strong>Important:</strong> Never invents performance claims.</p>
+        </div>
+        <div class="agent-card">
+          <h4>Release Manager</h4>
+          <span class="tag tag-readonly">Read-only</span>
+          <p><strong>Role:</strong> Production readiness checker</p>
+          <p><strong>Use when:</strong> Preparing for release or checking production readiness</p>
+          <p><strong>Output:</strong> <code>SHIP CHECK REPORT</code> with ship/no-ship verdict</p>
+        </div>
+        <div class="agent-card">
+          <h4>Repo Adapter</h4>
+          <span class="tag tag-readonly">Read-only</span>
+          <p><strong>Role:</strong> Repo type detector</p>
+          <p><strong>Use when:</strong> First run in a repo, after major restructure</p>
+          <p><strong>Output:</strong> <code>REPO DETECTION</code> with type, confidence, safe commands</p>
+        </div>
+      </div>
+
+      <h3>Model Routing (Future)</h3>
+      <ul>
+        <li><strong>Strong models:</strong> director, patcher, reviewer, security-auditor</li>
+        <li><strong>Cheap models:</strong> scout, docs-writer, status</li>
+        <li><strong>Local Qwen (future):</strong> read-only summaries, log parsing</li>
+        <li><strong>DeepSeek V4 Flash:</strong> external scaffold verification</li>
+      </ul>
+      <p>This routing is documented as a design intent but not required today.</p>
+    </section>
+
+    <!-- Workflows -->
+    <section class="section" id="workflows">
+      <h2>Workflows</h2>
+
+      <h3>Persistent Goal Mode</h3>
+      <p>The framework keeps your goal alive across sessions:</p>
+      <ol>
+        <li><strong>Start:</strong> <code>&gt; run goal "..."</code> creates a run directory with all artifacts</li>
+        <li><strong>Progress:</strong> Each subagent writes their output to the run directory</li>
+        <li><strong>State:</strong> <code>.agent/state.json</code> tracks the current goal and phase</li>
+        <li><strong>Resume:</strong> OpenCode/Codex reads AGENTS.md and can resume where you left off</li>
+      </ol>
+
+      <h3>Full Workflow Diagram</h3>
+      <div class="flow-wrap">
+        <div class="flow-row">
+          <span class="flow-box flow-user">User goal</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box flow-agent">director</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box flow-agent">scout</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box flow-agent">planner</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box flow-agent">patcher</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box flow-agent">test-runner</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box flow-agent">reviewer</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box flow-action">status</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box flow-optional">Signal</span>
+        </div>
+      </div>
+
+      <h3>Auto-Review Mode</h3>
+      <p>Code changes always go through the review gate:</p>
+      <ol>
+        <li>Patcher implements changes</li>
+        <li>Patcher sets <code>needs_review = true</code></li>
+        <li>Patcher CANNOT mark task complete</li>
+        <li>Reviewer inspects diff</li>
+        <li>Reviewer outputs: <code>REVIEW_VERDICT: pass | pass_with_notes | blocked</code></li>
+        <li>If blocked: director stops and states the blocker</li>
+        <li>If pass: director completes the task</li>
+      </ol>
+
+      <h3>Repo Detection Workflow</h3>
+      <ol>
+        <li>Framework startup or <code>detect-repo.ps1</code> runs</li>
+        <li>Checks for <code>package.json</code>, <code>Cargo.toml</code>, <code>pyproject.toml</code></li>
+        <li>Searches source files for project-specific terms</li>
+        <li>Assigns type and confidence</li>
+        <li>Saves <code>.agent/reports/repo-detection.md</code> and <code>.agent/config.json</code></li>
+        <li>Safe verification commands are discovered from the detected project type</li>
+      </ol>
+
+      <h3>Verification Workflow</h3>
+      <ol>
+        <li>Test-runner reads <code>.agent/config.json</code> for safe commands</li>
+        <li>Runs JSON validation (<code>check-json.ps1</code>)</li>
+        <li>Runs PowerShell syntax check (<code>check-powershell.ps1</code>)</li>
+        <li>Runs repo-specific commands (npm lint/build, cargo check, etc.)</li>
+        <li>Saves output to <code>.agent/reports/latest-verification.md</code> and run directory</li>
+        <li>Reports pass/fail/skipped counts</li>
+      </ol>
+
+      <h3>Signal Milestone Ping Workflow</h3>
+      <ol>
+        <li><code>signal-notify.ps1</code> is called at a milestone</li>
+        <li>Looks for Signal CLI executable in standard locations</li>
+        <li>If found: sends nonblocking ping via <code>send</code> or <code>ask</code></li>
+        <li>If not found: logs skipped, exits 0</li>
+        <li>All attempts logged to <code>.agent/reports/signal-notification-log.md</code></li>
+        <li>No tokens printed or stored</li>
+      </ol>
+
+      <h3>DeepSeek Verification Workflow</h3>
+      <ol>
+        <li><code>deepseek-verify.ps1</code> is called</li>
+        <li>Checks for <code>$env:DEEPSEEK_API_KEY</code> — skips if missing</li>
+        <li>Collects scaffold artifacts (AGENTS.md, opencode.jsonc, agent prompts, etc.)</li>
+        <li>Sends to DeepSeek Chat Completions API</li>
+        <li>Parses JSON response</li>
+        <li>Saves <code>.agent/reports/deepseek-v4-flash-verification.json</code> and <code>.md</code></li>
+        <li>Exits 0 unless <code>-Strict</code> is passed and issues found</li>
+      </ol>
+
+      <h3>Human Intervention Workflow</h3>
+      <p>The framework stops and asks the user when:</p>
+      <ul>
+        <li>A dependency must be added</li>
+        <li>More than 5 files need code changes</li>
+        <li>Auth/security/network behavior changes</li>
+        <li>A destructive command is needed</li>
+        <li>A long benchmark is required</li>
+        <li>Tests fail twice for different reasons</li>
+        <li>Model/tool output becomes malformed</li>
+        <li>Review verdict is blocked</li>
+        <li>Unclear repo state could cause data loss</li>
+      </ul>
+    </section>
+
+    <!-- Review Gate -->
+    <section class="section" id="review-gate">
+      <h2>Review Gate</h2>
+      <p>Code changes always go through the review gate. This is the minimum viable safety layer — patchers can make mistakes, and a second set of eyes (agent or human) catches them before they're finalized.</p>
+      <div class="callout">
+        <p><strong>Patcher sets <code>needs_review = true</code></strong></p>
+        <p>Patcher implements changes and sets the review flag. Patcher <strong>CANNOT</strong> mark the task complete.</p>
+      </div>
+
+      <h3>Review Verdicts</h3>
+      <table class="kami-table">
+        <thead><tr><th>Verdict</th><th>Meaning</th><th>Next Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>pass</code></td><td>Change is acceptable</td><td>Director completes the task</td></tr>
+          <tr><td><code>pass_with_notes</code></td><td>Acceptable with minor observations</td><td>Director completes, notes are logged</td></tr>
+          <tr><td><code>blocked</code></td><td>Blocking issue must be resolved</td><td>Director stops and states the blocker</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Review Gate Process</h3>
+      <ol>
+        <li>Patcher implements changes</li>
+        <li>Patcher sets <code>needs_review = true</code></li>
+        <li>Reviewer inspects diff</li>
+        <li>Reviewer outputs: <code>REVIEW_VERDICT: pass | pass_with_notes | blocked</code></li>
+        <li>If blocked: director stops and states the blocker</li>
+        <li>If pass: director completes the task</li>
+      </ol>
+    </section>
+
+    <!-- Repo Adapter -->
+    <section class="section" id="repo-adapter">
+      <h2>Repo Adapter</h2>
+
+      <h3>Current Detection</h3>
+      <table class="kami-table">
+        <thead><tr><th>Field</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Type</td><td>unknown/general</td></tr>
+          <tr><td>Confidence</td><td>high</td></tr>
+          <tr><td>Repo</td><td>seigfried</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Evidence</h3>
+      <ul>
+        <li>No <code>package.json</code> found — not a Node/frontend project</li>
+        <li>No <code>Cargo.toml</code> found — not a Rust workspace</li>
+        <li>No <code>pyproject.toml</code> found — not a Python project</li>
+        <li>No <code>.git</code> directory — repository not initialized</li>
+        <li>Directory contains only the agent framework scaffold</li>
+      </ul>
+
+      <h3>Detected Commands</h3>
+      <p><strong>Safe:</strong></p>
+      <ul>
+        <li><code>Get-ChildItem -Recurse</code> (structural checks)</li>
+        <li><code>scripts/agent/check-json.ps1</code></li>
+        <li><code>scripts/agent/check-powershell.ps1</code></li>
+      </ul>
+      <p><strong>Dangerous:</strong> None (no existing codebase to damage)</p>
+
+      <h3>Project Types</h3>
+      <table class="kami-table">
+        <thead><tr><th>Project</th><th>Markers</th><th>Commands</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>paper-recall</td>
+            <td><code>package.json</code> with React, Vite, TypeScript, or Excalidraw dependencies; source files with board/export/transcript parser terms</td>
+            <td><code>npm run lint</code>, <code>npm run build</code></td>
+          </tr>
+          <tr>
+            <td>piqwen-experimental</td>
+            <td>PowerShell scripts referencing piqwen, llama.cpp, Qwen, GBNF, ngram; smoke test scripts; local model configs</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>ivy</td>
+            <td>llama.cpp, Qwen, hot-session, tool-call reliability terms; Python benchmark/eval scripts; SQLite/FTS5 references</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>signal</td>
+            <td>Cargo workspace with signal-related crates; Axum/Tokio/rusqlite dependencies; Web Push / Tailscale references</td>
+            <td><code>cargo fmt --check</code>, <code>cargo check</code>, <code>cargo test</code></td>
+          </tr>
+          <tr>
+            <td>unknown/general</td>
+            <td>No strong match to known types</td>
+            <td>Generic verification commands only</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Risks (This Repo)</h3>
+      <p>None — this is a clean scaffold workspace.</p>
+
+      <h3>Suggested First Tasks</h3>
+      <ol>
+        <li>Initialize git: <code>git init</code></li>
+        <li>Copy this scaffold to one of your active projects</li>
+        <li>Run <code>detect-repo.ps1</code> in the target repo</li>
+        <li>Run <code>verify</code> to check the target project's health</li>
+      </ol>
+
+      <h3>Customizing the Adapter</h3>
+      <p>To add detection for a new project type, edit:</p>
+      <ul>
+        <li><code>scripts/agent/detect-repo.ps1</code> — detection logic</li>
+        <li><code>.opencode/agents/repo-adapter.md</code> — agent prompt</li>
+        <li>This wiki page — documentation</li>
+      </ul>
+    </section>
+
+    <!-- Verification -->
+    <section class="section" id="verification">
+      <h2>Verification</h2>
+
+      <h3>Commands Discovered</h3>
+      <p>Since this is a clean workspace with no project code, only generic verification is available:</p>
+      <table class="kami-table">
+        <thead><tr><th>Command</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>check-json.ps1</code></td><td>Available</td><td>Validates JSON structure in state, config, schemas</td></tr>
+          <tr><td><code>check-powershell.ps1</code></td><td>Available</td><td>Checks PS1 script syntax</td></tr>
+          <tr><td><code>git status</code></td><td>Unavailable</td><td>No git repository initialized</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Verification Commands by Project Type</h3>
+
+      <h4>paper-recall (Node/TypeScript)</h4>
+      <pre><code>npm run lint       # ESLint/TS compiler check
+npm run build      # Vite production build
+npm test           # If test script exists</code></pre>
+
+      <h4>signal (Rust)</h4>
+      <pre><code>cargo fmt --check  # Format check
+cargo check        # Type check (no artifacts)
+cargo test         # Run tests</code></pre>
+
+      <h4>piqwen-experimental / ivy</h4>
+      <pre><code>python -m pytest   # If pytest present
+# Smoke tests only — do not run long benchmarks unless requested</code></pre>
+
+      <h4>General (all projects)</h4>
+      <pre><code>scripts/agent/check-json.ps1
+scripts/agent/check-powershell.ps1</code></pre>
+
+      <h3>Running Verification</h3>
+      <pre><code># From harness
+&gt; verify
+
+# Direct PowerShell
+.\scripts\agent\run-verify.ps1
+
+# Skip commands that write build artifacts
+.\scripts\agent\run-verify.ps1 -NoMutate
+
+# Skip long-running tests
+.\scripts\agent\run-verify.ps1 -SkipLong</code></pre>
+
+      <h3>Verification Output</h3>
+      <p>Results are saved to:</p>
+      <ul>
+        <li><code>.agent/reports/latest-verification.md</code> — human-readable report</li>
+        <li><code>.agent/runs/&lt;run-id&gt;/03-verification.md</code> — per-run artifact</li>
+      </ul>
+
+      <h3>Interpreting Results</h3>
+      <ul>
+        <li><strong>Pass:</strong> Command completed with exit code 0</li>
+        <li><strong>Fail:</strong> Command completed with non-zero exit code</li>
+        <li><strong>Skip:</strong> Command was skipped (NoMutate, SkipLong, or not applicable)</li>
+      </ul>
+      <p>Failures should be investigated before proceeding past the review gate.</p>
+    </section>
+
+    <!-- Signal Notifications -->
+    <section class="section" id="signal-notifications">
+      <h2>Signal Notifications</h2>
+      <p>Best-effort milestone pings to a local Signal daemon. Nonblocking. Logs all attempts.</p>
+
+      <h3>Environment Variables</h3>
+      <table class="kami-table">
+        <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>SIGNAL_SERVER</code></td><td><code>http://127.0.0.1:8791</code></td><td>Signal daemon address</td></tr>
+          <tr><td><code>SIGNAL_TOKEN</code></td><td><code>dev-token</code></td><td>API token (never commit real tokens)</td></tr>
+          <tr><td><code>SIGNAL_PROJECT</code></td><td>Current folder name</td><td>Project identifier</td></tr>
+          <tr><td><code>SIGNAL_AGENT_ID</code></td><td><code>agent-framework</code></td><td>Sender identifier</td></tr>
+        </tbody>
+      </table>
+
+      <h3>CLI Detection</h3>
+      <p>The script auto-detects Signal CLI at:</p>
+      <ul>
+        <li><code>.\dist\signal\signal-cli.exe</code></li>
+        <li><code>.\target\release\signal-cli.exe</code></li>
+        <li><code>..\signal\dist\signal\signal-cli.exe</code></li>
+        <li><code>..\signal\target\release\signal-cli.exe</code></li>
+        <li>Any <code>signal-cli.exe</code> under current repo or sibling <code>signal</code> repo (depth 3-4)</li>
+      </ul>
+
+      <h3>Fallback Behavior</h3>
+      <p>If Signal CLI is not found:</p>
+      <ul>
+        <li>Logs "skipped" to notification log</li>
+        <li>Exits 0</li>
+        <li>Continues normally</li>
+      </ul>
+      <p>If Signal CLI is found but command fails:</p>
+      <ul>
+        <li>Logs failure to notification log</li>
+        <li>Exits 0 unless <code>-Strict</code> is passed</li>
+        <li>Continues normally</li>
+      </ul>
+
+      <h3>Usage</h3>
+      <pre><code># Basic ping
+.\scripts\agent\signal-notify.ps1 -Milestone "Build complete"
+
+# With details
+.\scripts\agent\signal-notify.ps1 `
+    -Milestone "Review passed" `
+    -RunId "run-20260505-012855" `
+    -Phase "review" `
+    -Status "pass" `
+    -NextAction "merge"
+
+# Strict mode (exit non-zero on failure)
+.\scripts\agent\signal-notify.ps1 -Milestone "Critical alert" -Strict</code></pre>
+
+      <h3>Notification Format</h3>
+      <pre><code>Title: [agent-framework] &lt;milestone&gt;
+Body:
+  repo: &lt;name&gt;
+  run_id: &lt;id&gt;
+  phase: &lt;current&gt;
+  status: &lt;status&gt;
+  next_action: &lt;action&gt;</code></pre>
+
+      <h3>Log</h3>
+      <p>All attempts are logged to: <code>.agent/reports/signal-notification-log.md</code></p>
+
+      <h3>Milestones</h3>
+      <ol>
+        <li>Scaffold started</li>
+        <li>Repository inspection complete</li>
+        <li>Repo adapter selected</li>
+        <li>Core agent prompts created</li>
+        <li>OpenCode config created</li>
+        <li>PowerShell scripts created</li>
+        <li>Wiki created</li>
+        <li>DeepSeek verification lane created</li>
+        <li>Local verification started</li>
+        <li>Local verification completed</li>
+        <li>Review gate initialized</li>
+        <li>Final setup completed</li>
+        <li>Setup blocked</li>
+      </ol>
+
+      <h3>Troubleshooting</h3>
+      <p><strong>Signal CLI not found:</strong></p>
+      <ul>
+        <li>Build the Signal project: <code>cd ../signal &amp;&amp; cargo build --release</code></li>
+        <li>The CLI will be at <code>target/release/signal-cli.exe</code></li>
+      </ul>
+      <p><strong>Connection refused:</strong></p>
+      <ul>
+        <li>Ensure the Signal daemon is running</li>
+        <li>Check <code>SIGNAL_SERVER</code> matches the daemon address</li>
+        <li>Default: <code>http://127.0.0.1:8791</code></li>
+      </ul>
+      <p><strong>No tokens:</strong></p>
+      <ul>
+        <li>The script uses <code>dev-token</code> by default</li>
+        <li>Set <code>SIGNAL_TOKEN</code> for production use</li>
+        <li>Never commit real tokens to the repo</li>
+      </ul>
+    </section>
+
+    <!-- DeepSeek Verification -->
+    <section class="section" id="deepseek-verification">
+      <h2>DeepSeek V4 Flash Verification</h2>
+      <p>Optional external verification of the agent framework scaffold using DeepSeek V4 Flash. The model reviews the entire scaffold for consistency, safety, and correctness.</p>
+
+      <h3>Environment Variables</h3>
+      <table class="kami-table">
+        <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>DEEPSEEK_API_KEY</code></td><td>(required)</td><td>API key for DeepSeek</td></tr>
+          <tr><td><code>DEEPSEEK_BASE_URL</code></td><td><code>https://api.deepseek.com</code></td><td>API endpoint</td></tr>
+          <tr><td><code>DEEPSEEK_MODEL</code></td><td><code>deepseek-v4-flash</code></td><td>Model to use</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Usage</h3>
+      <pre><code># Basic run (skips if API key not set)
+.\scripts\agent\deepseek-verify.ps1
+
+# Strict mode (exit non-zero on issues)
+.\scripts\agent\deepseek-verify.ps1 -Strict
+
+# Custom model
+.\scripts\agent\deepseek-verify.ps1 -Model "deepseek-chat"
+
+# Custom endpoint
+.\scripts\agent\deepseek-verify.ps1 -BaseUrl "https://custom.api.com"</code></pre>
+
+      <h3>What Gets Verified</h3>
+      <p>The script collects these artifacts and sends them to DeepSeek:</p>
+      <ol>
+        <li><code>AGENTS.md</code></li>
+        <li><code>opencode.jsonc</code></li>
+        <li>Key agent prompts (director, patcher, reviewer, security-auditor, repo-adapter)</li>
+        <li>Repo detection report</li>
+        <li>Wiki index</li>
+        <li>PowerShell script summaries (first line of each)</li>
+        <li>Verification report</li>
+      </ol>
+      <p>DeepSeek reviews for:</p>
+      <ul>
+        <li>Scaffold consistency (agents, commands, configs align)</li>
+        <li>Windows compatibility (PowerShell, paths)</li>
+        <li>Signal pings are best-effort and nonblocking</li>
+        <li>Review gate is enforced</li>
+        <li>Permissions are safe</li>
+        <li>Wiki is usable</li>
+        <li>Repo adapter is correct</li>
+        <li>Verification commands are sensible</li>
+        <li>No destructive defaults</li>
+        <li>No public network exposure</li>
+        <li>No secret leakage</li>
+        <li>Production readiness is reasonable</li>
+      </ul>
+
+      <h3>Output Files</h3>
+      <ul>
+        <li><code>.agent/reports/deepseek-v4-flash-verification.json</code> — structured verdict</li>
+        <li><code>.agent/reports/deepseek-v4-flash-verification.md</code> — human-readable report</li>
+      </ul>
+
+      <h3>Verdict Format</h3>
+      <pre><code>{
+  "verdict": "pass" | "pass_with_notes" | "blocked",
+  "blocking_issues": [
+    {
+      "area": "category",
+      "issue": "description",
+      "evidence": "specific file or pattern",
+      "suggested_fix": "how to resolve"
+    }
+  ],
+  "notes": ["informational notes"],
+  "recommended_fixes": ["suggestions"]
+}</code></pre>
+
+      <h3>Strict vs Non-Strict</h3>
+      <ul>
+        <li><strong>Non-strict (default):</strong> Exits 0 even if blocked or parse failure. Records all results.</li>
+        <li><strong>Strict:</strong> Exits non-zero on blocked verdict, parse failure, or API failure.</li>
+      </ul>
+
+      <h3>Troubleshooting</h3>
+      <p><strong>API key not set:</strong></p>
+      <pre><code>$env:DEEPSEEK_API_KEY = "sk-your-key-here"</code></pre>
+      <p><strong>JSON parse failure:</strong></p>
+      <ul>
+        <li>The raw response is saved to the report files</li>
+        <li>Check the response for markdown fences or extra whitespace</li>
+        <li>Non-strict mode exits 0 even on parse failure</li>
+      </ul>
+      <p><strong>API timeout/error:</strong></p>
+      <ul>
+        <li>Check network connectivity</li>
+        <li>Verify <code>DEEPSEEK_BASE_URL</code> is correct</li>
+        <li>Non-strict mode exits 0 on API errors</li>
+      </ul>
+    </section>
+
+    <!-- Production Readiness -->
+    <section class="section" id="production-readiness">
+      <h2>Production Readiness</h2>
+      <p>Before releasing or marking a significant change complete, verify the following checklist.</p>
+
+      <h3>Core Quality</h3>
+      <ul>
+        <li>All tests pass</li>
+        <li>Lint passes (no new warnings)</li>
+        <li>Build succeeds (release mode where applicable)</li>
+        <li>No compiler warnings introduced</li>
+      </ul>
+
+      <h3>Documentation</h3>
+      <ul>
+        <li>Wiki updated for user-visible changes</li>
+        <li>AGENTS.md reflects current repo state</li>
+        <li>Breaking changes documented with migration path</li>
+      </ul>
+
+      <h3>Security</h3>
+      <ul>
+        <li>No secrets committed (API keys, tokens, passwords, VAPID keys)</li>
+        <li>No public network exposure (bind to 127.0.0.1 by default)</li>
+        <li>Default configs are safe (no open ports, no admin by default)</li>
+        <li>Auth/pairing reviewed if changed</li>
+      </ul>
+
+      <h3>Network Exposure</h3>
+      <ul>
+        <li>Daemons bound to 127.0.0.1 (not 0.0.0.0)</li>
+        <li>No Tailscale Funnel in default config</li>
+        <li>No public hosting or tunnel commands in defaults</li>
+      </ul>
+
+      <h3>Windows Compatibility</h3>
+      <ul>
+        <li>Works on Windows PowerShell 5.1+</li>
+        <li>Paths use correct separators (backslash or forward-slash compatible)</li>
+        <li>No Unix-only assumptions (no <code>&amp;&amp;</code> chaining, no <code>||</code>, no <code>#!/bin/bash</code>)</li>
+        <li>Scripts use <code>param()</code> blocks</li>
+      </ul>
+
+      <h3>Rollback</h3>
+      <ul>
+        <li>Rollback notes documented in the run artifacts</li>
+        <li>No irreversible data migrations without backup plan</li>
+        <li>Previous version can be restored</li>
+      </ul>
+
+      <h3>User-Visible Behavior</h3>
+      <ul>
+        <li>All behavior changes listed in release notes</li>
+        <li>No unexpected side effects on existing features</li>
+        <li>UI/CLI changes documented in wiki</li>
+      </ul>
+
+      <h3>Packaging/Release Risk</h3>
+      <ul>
+        <li>No broken exports or API surfaces</li>
+        <li>Dependencies are pinned where needed</li>
+        <li>Build artifacts are clean (no leftover test files)</li>
+      </ul>
+
+      <h3>Running the Check</h3>
+      <pre><code># From harness
+&gt; ship-check
+
+# Direct PowerShell
+.\scripts\agent\run-ship-check.ps1</code></pre>
+      <p>Output saved to: <code>.agent/reports/latest-ship-check.md</code></p>
+
+      <h3>Verdict</h3>
+      <ul>
+        <li><strong>ready:</strong> All checks pass, change is safe to ship</li>
+        <li><strong>not_ready:</strong> Blocking issues exist that must be resolved</li>
+        <li><strong>needs_review:</strong> Some checks need human judgment (auth changes, network exposure review)</li>
+      </ul>
+    </section>
+
+    <!-- Troubleshooting -->
+    <section class="section" id="troubleshooting">
+      <h2>Troubleshooting</h2>
+
+      <details>
+        <summary>OpenCode Commands Not Found</summary>
+        <p>The slash commands (<code>/goal</code>, <code>/scout</code>, etc.) are defined in <code>.opencode/commands/</code>. If your harness doesn't support custom slash commands:</p>
+        <ul>
+          <li>Use the PowerShell scripts directly: <code>.\scripts\agent\run-goal.ps1</code></li>
+          <li>Describe the task to the AI and reference the agent prompts manually</li>
+          <li>Most harnesses will read AGENTS.md and understand the workflow</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>PowerShell Execution Policy</summary>
+        <p>If you see <code>cannot be loaded because running scripts is disabled</code>:</p>
+        <pre><code># Check current policy
+Get-ExecutionPolicy
+
+# Allow local scripts (recommended)
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code></pre>
+      </details>
+
+      <details>
+        <summary>Signal CLI Not Found</summary>
+        <p>Expected behavior. Signal notifications are best-effort.</p>
+        <p>To enable Signal notifications:</p>
+        <ol>
+          <li>Build the Signal project: <code>cd ..\signal &amp;&amp; cargo build --release</code></li>
+          <li>The CLI will be at <code>..\signal\target\release\signal-cli.exe</code></li>
+          <li>Start the Signal daemon locally</li>
+          <li>Set <code>$env:SIGNAL_TOKEN</code> if not using the default <code>dev-token</code></li>
+        </ol>
+        <p>The framework functions fully without Signal.</p>
+      </details>
+
+      <details>
+        <summary>DeepSeek API Key Missing</summary>
+        <p>Expected behavior. DeepSeek verification is optional.</p>
+        <pre><code>$env:DEEPSEEK_API_KEY = "sk-your-key-here"
+.\scripts\agent\deepseek-verify.ps1</code></pre>
+        <p>The framework functions fully without DeepSeek verification.</p>
+      </details>
+
+      <details>
+        <summary>JSON Validation Failure</summary>
+        <p>If <code>check-json.ps1</code> reports failures:</p>
+        <pre><code># Inspect the failing file
+Get-Content .agent/state.json
+
+# Common issues:
+# - Missing comma between properties
+# - Extra trailing comma
+# - Unquoted property names
+# - Comments in JSON (not supported — use .jsonc for comments)</code></pre>
+      </details>
+
+      <details>
+        <summary>Repo Detection Unknown</summary>
+        <p>If the repo is classified as <code>unknown/general</code>:</p>
+        <ul>
+          <li>This is fine for clean workspaces</li>
+          <li>For project repos, check that marker files exist (<code>package.json</code>, <code>Cargo.toml</code>, etc.)</li>
+          <li>Re-run detection: <code>.\scripts\agent\detect-repo.ps1</code></li>
+          <li>Add detection rules to the script if needed</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Tests Too Long or Failing</summary>
+        <p>If verification runs too long:</p>
+        <pre><code># Skip long-running commands
+.\scripts\agent\run-verify.ps1 -SkipLong
+
+# Skip build commands
+.\scripts\agent\run-verify.ps1 -NoMutate</code></pre>
+      </details>
+
+      <details>
+        <summary>Git Not Initialized</summary>
+        <pre><code>git init
+git add .
+git commit -m "Initial framework scaffold"</code></pre>
+      </details>
+
+      <details>
+        <summary>Run Directory Not Found</summary>
+        <p>If scripts complain about missing run directories:</p>
+        <pre><code># Create a new run
+.\scripts\agent\new-run.ps1 -GoalTitle "Manual run" -Objective "Exploratory"
+
+# Or specify directly
+.\scripts\agent\run-verify.ps1 -RunDir ".agent/runs/manual-check"</code></pre>
+      </details>
+
+      <details>
+        <summary>OpenCode JSONC Parsing</summary>
+        <p><code>opencode.jsonc</code> uses JSON with comments. If your harness doesn't support comments:</p>
+        <ul>
+          <li>Remove comments or convert to standard JSON</li>
+          <li>The comments are informational; removing them doesn't change behavior</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Portability Issues</summary>
+        <p>This scaffold is designed for Windows + PowerShell + OpenCode. For other environments:</p>
+        <ul>
+          <li><strong>Linux/macOS:</strong> Convert PS1 scripts to bash, adjust path separators</li>
+          <li><strong>Other harnesses:</strong> AGENTS.md is portable; adapt <code>.opencode/</code> configs as needed</li>
+          <li><strong>No harness:</strong> Use the PowerShell scripts directly</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <h2>FAQ</h2>
+
+      <h3>Why isn't this a custom agent runtime?</h3>
+      <p>Building a custom runtime would add enormous complexity and dependencies. This framework layers on top of your existing harness (OpenCode/Codex), adding structure, safety, and artifacts without replacing the underlying agent engine.</p>
+
+      <h3>Why is review mandatory?</h3>
+      <p>The review gate prevents unchecked changes from being marked complete. It's the minimum viable safety layer — patchers can make mistakes, and a second set of eyes (agent or human) catches them before they're finalized.</p>
+
+      <h3>Why is Signal best-effort?</h3>
+      <p>Signal requires a running daemon that may not always be available. Making it a hard dependency would make the framework fragile. Best-effort means: if it works, great; if not, nothing breaks.</p>
+
+      <h3>Why is DeepSeek optional?</h3>
+      <p>DeepSeek V4 Flash is an external verification service requiring an API key and network access. It's a nice-to-have quality check, not a core dependency. The framework functions fully without it.</p>
+
+      <h3>How do I copy this scaffold to another repo?</h3>
+      <pre><code># Copy the framework files
+Copy-Item -Path AGENTS.md,opencode.jsonc -Destination ..\other-repo\
+Copy-Item -Path .opencode,.agent,scripts,wiki -Destination ..\other-repo\ -Recurse
+
+# Re-detect the target repo
+cd ..\other-repo
+.\scripts\agent\detect-repo.ps1 -VerboseOutput
+
+# Run verification
+.\scripts\agent\run-verify.ps1</code></pre>
+
+      <h3>Can I delete the framework?</h3>
+      <p>Yes. Delete these directories:</p>
+      <ul>
+        <li><code>.agent/</code></li>
+        <li><code>.opencode/</code></li>
+        <li><code>scripts/agent/</code></li>
+        <li><code>wiki/</code></li>
+        <li><code>AGENTS.md</code></li>
+        <li><code>opencode.jsonc</code></li>
+      </ul>
+      <p>The framework leaves no hooks, daemons, or persistent processes. It's just files.</p>
+
+      <h3>How do I add a new agent?</h3>
+      <ol>
+        <li>Create the agent prompt in <code>.opencode/agents/&lt;name&gt;.md</code></li>
+        <li>Add the agent definition to <code>opencode.jsonc</code></li>
+        <li>Create a command definition in <code>.opencode/commands/&lt;name&gt;.md</code> (if needed)</li>
+        <li>Add the agent to <code>wiki/agents.md</code></li>
+      </ol>
+
+      <h3>How do I add a new project type detection?</h3>
+      <ol>
+        <li>Add detection logic to <code>scripts/agent/detect-repo.ps1</code></li>
+        <li>Update <code>.opencode/agents/repo-adapter.md</code> with detection rules</li>
+        <li>Update <code>wiki/repo-adapter.md</code> with documentation</li>
+      </ol>
+
+      <h3>Can I use this with Claude Code or other harnesses?</h3>
+      <p><code>AGENTS.md</code> is designed to be portable. It uses standard conventions (AGENT_RUN_SUMMARY, review gate, artifact management) that any LLM coding tool can follow. The PowerShell scripts work independently of any harness.</p>
+
+      <h3>Do I need to set up model routing?</h3>
+      <p>No. Model routing is documented as a future design intent. The framework works with whatever model your harness provides. You can assign different models later by editing <code>opencode.jsonc</code>.</p>
+
+      <h3>Can I run multiple goals at once?</h3>
+      <p>The framework tracks one goal at a time in <code>.agent/state.json</code>. Multiple runs are stored in <code>.agent/runs/</code> but only the latest is "active". For parallel work, you can create runs manually, but the state file tracks one active goal.</p>
+
+      <h3>Is this production-ready?</h3>
+      <p>For a lightweight scaffold: yes. It provides structure, safety, and audit trails without heavy dependencies. The production-readiness checklist helps you verify specific changes before shipping them.</p>
+
+      <h3>Can I contribute improvements?</h3>
+      <p>This is a local scaffold — modify it freely. If you improve the detection logic, scripts, or agent prompts, update the wiki to match.</p>
+    </section>
+
+    <!-- Run Artifacts (from usage.md) -->
+    <section class="section" id="run-artifacts">
+      <h2>Run Artifacts</h2>
+      <p>Every run produces artifacts in <code>.agent/runs/&lt;run-id&gt;/</code>:</p>
+      <table class="kami-table">
+        <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>00-goal.md</code></td><td>What we're trying to do</td></tr>
+          <tr><td><code>01-plan.md</code></td><td>How we'll do it</td></tr>
+          <tr><td><code>02-actions.md</code></td><td>What was done</td></tr>
+          <tr><td><code>03-verification.md</code></td><td>Test/lint/build results</td></tr>
+          <tr><td><code>04-review.md</code></td><td>Review verdict</td></tr>
+          <tr><td><code>05-final.md</code></td><td>Completion summary</td></tr>
+          <tr><td><code>events.jsonl</code></td><td>Time-ordered event log</td></tr>
+          <tr><td><code>commands.log</code></td><td>Commands executed</td></tr>
+          <tr><td><code>diff.patch</code></td><td>Git diff of changes</td></tr>
+          <tr><td><code>status.json</code></td><td>Current run status</td></tr>
+          <tr><td><code>run-manifest.json</code></td><td>Run metadata</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* Copy buttons */
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var text = btn.getAttribute('data-copy');
+    navigator.clipboard.writeText(text).then(function(){
+      var orig = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function(){ btn.textContent = orig; }, 1500);
+    });
+  });
+});
+
+/* Active TOC via IntersectionObserver */
+var tocLinks = document.querySelectorAll('.toc a');
+var sections = [];
+tocLinks.forEach(function(a){
+  var id = a.getAttribute('href').slice(1);
+  var el = document.getElementById(id);
+  if(el) sections.push({ link: a, el: el });
+});
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      var id = entry.target.id;
+      tocLinks.forEach(function(a){ a.classList.remove('active'); });
+      var active = document.querySelector('.toc a[href="#' + id + '"]');
+      if(active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+sections.forEach(function(s){ observer.observe(s.el); });
+
+/* Search/filter sidebar */
+var searchInput = document.getElementById('tocSearch');
+searchInput.addEventListener('input', function(){
+  var q = searchInput.value.toLowerCase();
+  tocLinks.forEach(function(a){
+    var txt = a.textContent.toLowerCase();
+    a.style.display = txt.includes(q) ? 'block' : 'none';
+  });
+});
+</script>
+</body>
+</html>

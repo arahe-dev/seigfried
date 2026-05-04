@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "state.schema.json",
+  "title": "Persistent Goal State",
+  "type": "object",
+  "properties": {
+    "goal_id": {
+      "type": "string",
+      "description": "Unique identifier for the current goal"
+    },
+    "repo": {
+      "type": "string",
+      "description": "Repository name"
+    },
+    "repo_type": {
+      "type": "string",
+      "enum": ["paper-recall", "piqwen-experimental", "ivy", "signal", "unknown/general"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["idle", "running", "reviewing", "blocked", "completed", "failed"]
+    },
+    "objective": {
+      "type": "string",
+      "description": "Current goal description"
+    },
+    "current_phase": {
+      "type": "string",
+      "description": "Current workflow phase"
+    },
+    "review_required": {
+      "type": "boolean",
+      "description": "Whether review gate is pending"
+    },
+    "last_run_id": {
+      "type": "string"
+    },
+    "acceptance": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Acceptance criteria"
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["goal_id", "repo", "status", "updated_at"]
+}

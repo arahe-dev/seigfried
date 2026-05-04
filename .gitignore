@@ -1,0 +1,20 @@
+# Agent framework run artifacts
+.agent/runs/
+.agent/reports/*.tmp
+
+# Signal/DeepSeek secret material
+*.token
+*.secret
+.env.local
+.env.production
+
+# Standard ignores
+node_modules/
+target/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Do NOT ignore wiki, agent prompts, scripts, or reports (non-tmp)
+# .agent/reports/*.md (except .tmp) are committed
